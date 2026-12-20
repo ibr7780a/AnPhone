@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FileVault</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link id="live-css" rel="stylesheet" href="/static/style.css">
+<link id="live-override-css" rel="stylesheet" href="/api/live.css">
+</head>
+<body>
+<div id="lbg"></div><div id="bar"></div><div id="ptr-ind"><i class="fa-solid fa-arrow-down"></i><span>Pull to refresh</span></div>
+<div class="tab-bar" id="tabs"></div>
+<div class="obar" id="sbar"><button class="ibtn" data-a="sclose"><i class="fa-solid fa-arrow-left"></i></button><input class="sinp" id="sq" placeholder="Search…"><button class="ibtn" data-a="sclr"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="obar" id="stb">
+  <button class="ibtn" data-a="selx"><i class="fa-solid fa-xmark"></i></button><span id="sc" data-a="selall">0 selected</span>
+  <button class="ibtn" data-a="sdel" title="Delete" style="color:var(--danger)"><i class="fa-solid fa-trash"></i></button>
+  <button class="ibtn" data-a="sinv" title="Invert selection"><i class="fa-solid fa-right-left"></i></button>
+  <button class="ibtn" data-a="scopy" title="Copy"><i class="fa-solid fa-copy"></i></button>
+  <button class="ibtn" data-a="scut" title="Cut"><i class="fa-solid fa-scissors"></i></button>
+  <button class="ibtn" data-a="sdl" title="Download"><i class="fa-solid fa-download"></i></button>
+  <button class="ibtn" data-a="szip" title="Compress"><i class="fa-solid fa-file-zipper"></i></button>
+  <button class="ibtn" data-a="sperm" title="Permissions"><i class="fa-solid fa-shield-halved"></i></button>
+</div>
+<div class="header">
+  <button class="ibtn" id="hb-menu" data-a="menu" title="Menu"><i class="fa-solid fa-bars" style="font-size:1.1rem"></i></button>
+  <div class="folder-name" id="hn">FileVault</div>
+  <button class="ibtn" id="hb-hist" data-a="hist" title="History"><i class="fa-solid fa-clock-rotate-left"></i></button>
+  <button class="ibtn" id="hb-sort" data-a="smenu" title="View & Sort"><i class="fa-solid fa-sliders"></i></button>
+  <button class="ibtn" id="hb-search" data-a="sopen" title="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+  <button class="ibtn" id="thb" data-a="thm" title="Switch theme"><i class="fa-solid fa-moon"></i></button>
+  <button class="ibtn" id="hb-more" data-a="mmenu" title="More options"><i class="fa-solid fa-ellipsis-vertical" style="font-size:1.05rem"></i></button>
+</div>
+<div class="bc" id="bc"></div>
+<div id="fc"><div id="fg" class="fgrid"></div></div>
+
+<button class="fab-up hidden" id="up" data-a="up" title="Go up"><i class="fa-solid fa-arrow-up"></i></button>
+<button class="fab p" id="pf" data-a="paste" title="Paste"><i class="fa-solid fa-paste"></i></button>
+<button class="fab" data-a="fab" title="Actions"><i class="fa-solid fa-plus" id="fi"></i></button>
+<div class="sov2" id="sov2" data-a="fab"></div>
+<div class="sheet" id="sheet">
+  <div class="sheet-i" data-a="full"><i class="fa-solid fa-expand"></i>Full Screen</div>
+  <div class="sheet-i" data-a="upl"><i class="fa-solid fa-upload"></i>Upload</div>
+  <div class="sheet-i" data-a="nfold"><i class="fa-solid fa-folder-plus"></i>New Folder</div>
+  <div class="sheet-i" data-a="mnew"><i class="fa-solid fa-plus"></i>Add Item</div>
+</div>
+
+<div class="ov" id="sov" data-a="side0"></div>
+<div class="sb" id="sb">
+  <div class="sb-head">
+    <div class="av"><i class="fa-solid fa-user"></i></div>
+    <div><div style="font-weight:800;font-size:.95rem" id="un">User</div><div style="font-size:.68rem;color:var(--text2)" id="sbs">Loading…</div></div>
+    <div class="odot" id="rdot"></div>
+  </div>
+  <div class="sb-ttl">Storage</div>
+  <div class="sb-item" data-go="/"><i class="fa-solid fa-hdd" style="color:var(--blue)"></i>Root<small>/</small></div>
+  <div class="vol" data-go="/sdcard" style="cursor:pointer">
+    <div class="vol-t"><span><i class="fa-solid fa-mobile-screen cf"></i>&nbsp; Internal Storage</span><small id="vt">Calculating…</small></div>
+    <div class="meter"><i id="vm"></i></div>
+  </div>
+  <div class="sep"></div>
+  <div class="sb-ttl">Standard Folders</div>
+  <div class="sb-item" data-go="/sdcard"><i class="fa-solid fa-house" style="color:var(--accent)"></i>Home<small>/sdcard</small></div>
+  <div class="sb-item" data-go="/sdcard/DCIM"><i class="fa-solid fa-image" style="color:var(--purple)"></i>Pictures<small>DCIM</small></div>
+  <div class="sb-item" data-go="/sdcard/Music"><i class="fa-solid fa-music" style="color:var(--blue)"></i>Music<small>Music</small></div>
+  <div class="sb-item" data-go="/sdcard/Movies"><i class="fa-solid fa-film" style="color:var(--danger)"></i>Videos<small>Movies</small></div>
+  <div class="sb-item" data-go="/sdcard/Download"><i class="fa-solid fa-download" style="color:var(--folder)"></i>Downloads<small>Download</small></div>
+  <div class="sep"></div>
+  <div class="sb-ttl">Tools</div>
+  <div class="sb-item" data-a="dest" data-d="photos"><i class="fa-solid fa-image" style="color:var(--purple)"></i>Photos<small>Batch</small></div>
+  <div class="sb-item" data-a="dest" data-d="audio"><i class="fa-solid fa-music" style="color:var(--teal)"></i>Audio<small>Convert</small></div>
+  <div class="sb-item" data-a="dest" data-d="apk"><i class="fa-brands fa-android" style="color:var(--green)"></i>APK Manager<small>Root</small></div>
+  <div class="sb-item" data-a="hist"><i class="fa-solid fa-clock-rotate-left" style="color:var(--blue)"></i>History<small>API</small></div>
+  <div class="sep"></div>
+  <div class="sb-ttl">Device Control</div>
+  <div class="sb-item" data-a="dv_users"><i class="fa-solid fa-users" style="color:var(--purple)"></i>Users<small>Manage</small></div>
+  <div class="sb-item" data-a="dv_apps"><i class="fa-solid fa-border-all" style="color:var(--teal)"></i>Apps &amp; Services<small>Control</small></div>
+  <div class="sb-item" data-a="dv_sys"><i class="fa-solid fa-microchip" style="color:var(--orange)"></i>System<small>Live</small></div>
+  <div class="sep"></div>
+  <div class="sb-item" data-a="dest" data-d="settings"><i class="fa-solid fa-gear" style="color:var(--text2)"></i>Settings</div>
+  <div class="sb-item" data-a="lock"><i class="fa-solid fa-lock" style="color:var(--text2)"></i>Lock</div>
+</div>
+
+<div class="panel" id="sp">
+  <div class="ph"><button class="ibtn" data-a="sback"><i class="fa-solid fa-arrow-left"></i></button><div class="ph-ttl">Settings</div></div>
+  <div class="pc" id="spc"></div>
+</div>
+<div class="panel" id="history-panel">
+  <div class="hist-sel-bar" id="hist-sel-tb">
+    <button class="ibtn" data-a="hselx" title="Cancel selection"><i class="fa-solid fa-xmark"></i></button>
+    <span id="hist-sel-cnt" data-a="hselall" title="Toggle select all">0 selected</span>
+    <button class="hist-sel-btn" data-a="hrmsel" title="Remove from History only (keep file)"><i class="fa-solid fa-eraser"></i> Remove</button>
+    <button class="hist-sel-btn danger" data-a="hdelsel" title="Delete file from device and history"><i class="fa-solid fa-trash"></i> Delete</button>
+  </div>
+  <div class="ph" id="hist-hdr">
+    <button class="ibtn" data-a="hclose" title="Back"><i class="fa-solid fa-arrow-left"></i></button>
+    <div class="hist-hcenter">
+      <div class="ph-ttl" style="line-height:1.1">History</div>
+      <div class="hist-meta" id="hist-meta">0 items</div>
+    </div>
+    <button class="ibtn" title="Search history" data-a="hsopen"><i class="fa-solid fa-magnifying-glass"></i></button>
+    <button class="ibtn" id="hist-view-btn" title="Toggle view" data-a="hview"><i class="fa-solid fa-grip"></i></button>
+    <button class="ibtn" title="Select all" data-a="hselall2"><i class="fa-solid fa-check-double"></i></button>
+    <button class="ibtn" title="Refresh history" data-a="hrefresh"><i class="fa-solid fa-rotate-right"></i></button>
+    <button class="ibtn" title="Clear all history" style="color:var(--danger)" data-a="hclear"><i class="fa-solid fa-trash-can"></i></button>
+  </div>
+  <div class="hist-search-wrap" id="hist-search-wrap">
+    <i class="fa-solid fa-magnifying-glass" style="color:var(--text2);font-size:.85rem"></i>
+    <input class="sinp" id="hist-search-inp" placeholder="Filter history by name or path…">
+    <button class="ibtn" style="width:30px;height:30px" data-a="hsclr"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="hist-filters" id="hist-filters">
+    <button class="fchip active" data-a="hflt" data-filter="all"><i class="fa-solid fa-layer-group"></i> All</button>
+    <button class="fchip" data-a="hflt" data-filter="media"><i class="fa-solid fa-photo-film"></i> Media</button>
+    <button class="fchip" data-a="hflt" data-filter="video"><i class="fa-solid fa-film"></i> Video</button>
+    <button class="fchip" data-a="hflt" data-filter="audio"><i class="fa-solid fa-music"></i> Music</button>
+    <button class="fchip" data-a="hflt" data-filter="image"><i class="fa-solid fa-image"></i> Photos</button>
+    <button class="fchip" data-a="hflt" data-filter="html"><i class="fa-brands fa-html5"></i> HTML</button>
+    <button class="fchip" data-a="hflt" data-filter="text"><i class="fa-solid fa-file-lines"></i> Text &amp; Code</button>
+    <button class="fchip" data-a="hflt" data-filter="folder"><i class="fa-solid fa-folder"></i> Folders</button>
+    <button class="fchip" data-a="hflt" data-filter="downloaded"><i class="fa-solid fa-download"></i> Downloaded</button>
+    <button class="fchip" data-a="hflt" data-filter="edited"><i class="fa-solid fa-pen"></i> Edited/Renamed</button>
+  </div>
+  <div class="pc" id="hist-content" style="padding:10px 10px 40px">
+    <div id="hist-list" class="flist"></div>
+  </div>
+</div>
+
+
+<nav class="gdock" id="dock" aria-label="Navigation">
+<button class="dk on" data-a="dest" data-d="files"><i class="fa-solid fa-folder"></i><span>Files</span></button>
+<button class="dk" data-a="dest" data-d="photos"><i class="fa-solid fa-image"></i><span>Photos</span></button>
+<button class="dk" data-a="dest" data-d="audio"><i class="fa-solid fa-music"></i><span>Audio</span></button>
+<button class="dk" data-a="dest" data-d="apk"><i class="fa-brands fa-android"></i><span>APKs</span></button>
+<button class="dk" data-a="dest" data-d="users"><i class="fa-solid fa-users"></i><span>Users</span></button>
+<button class="dk" data-a="dest" data-d="apps"><i class="fa-solid fa-border-all"></i><span>Apps</span></button>
+<button class="dk" data-a="dest" data-d="system"><i class="fa-solid fa-microchip"></i><span>System</span></button>
+<button class="dk" data-a="dest" data-d="settings"><i class="fa-solid fa-gear"></i><span>Settings</span></button>
+</nav>
+
+<div class="panel" id="users-panel">
+  <div class="ph">
+    <button class="ibtn" data-a="dv_close" title="Back"><i class="fa-solid fa-arrow-left"></i></button>
+    <div class="hist-hcenter">
+      <div class="ph-ttl" style="line-height:1.1">Users</div>
+      <div class="hist-meta" id="u-sum">Loading…</div>
+    </div>
+    <button class="ibtn" data-a="u_add" title="Add user"><i class="fa-solid fa-user-plus" style="color:var(--accent)"></i></button>
+    <button class="ibtn" data-a="u_ref" title="Refresh"><i class="fa-solid fa-rotate-right"></i></button>
+  </div>
+  <div class="pc" id="u-pc"><div class="fv-grid" id="u-cards"></div></div>
+</div>
+
+<div class="panel" id="apps-panel">
+  <div class="fv-sel-tb" id="ap-sel-tb">
+    <button class="ibtn" data-a="ap_selx" title="Clear selection"><i class="fa-solid fa-xmark"></i></button>
+    <span class="fv-sel-cnt" id="ap-sel-cnt" data-a="ap_selall">0 selected</span>
+    <button class="hist-sel-btn" data-a="ap_instto" title="Install to other users" style="background:var(--accent);color:var(--onacc);border-color:var(--accent)"><i class="fa-solid fa-share-from-square"></i> Install</button>
+    <button class="hist-sel-btn danger" data-a="ap_uninst" title="Uninstall selected"><i class="fa-solid fa-trash"></i></button>
+    <button class="ibtn" data-a="ap_more" title="More actions"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+  </div>
+  <div class="ph" id="ap-ph">
+    <button class="ibtn" data-a="dv_close" title="Back"><i class="fa-solid fa-arrow-left"></i></button>
+    <div class="hist-hcenter">
+      <div class="ph-ttl" style="line-height:1.1">Apps</div>
+      <div class="hist-meta" id="ap-sum">Owner (0)</div>
+    </div>
+    <button class="ibtn" data-a="ap_user" title="Switch user"><i class="fa-solid fa-users"></i></button>
+    <button class="ibtn" data-a="ap_sopen" title="Search apps"><i class="fa-solid fa-magnifying-glass"></i></button>
+    <button class="ibtn" data-a="ap_tool" title="Package tool"><i class="fa-solid fa-toolbox"></i></button>
+    <button class="ibtn" data-a="ap_ref" title="Refresh"><i class="fa-solid fa-rotate-right"></i></button>
+  </div>
+  <div class="hist-search-wrap" id="ap-search-wrap">
+    <i class="fa-solid fa-magnifying-glass" style="color:var(--text2);font-size:.85rem"></i>
+    <input class="sinp" id="ap-search-inp" placeholder="Search by name or package…">
+    <button class="ibtn" style="width:30px;height:30px" data-a="ap_sclr"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="hist-filters" id="ap-filters"></div>
+  <div class="pc" id="ap-pc" style="padding:10px 10px 40px"><div id="ap-list"></div></div>
+</div>
+
+<div class="panel" id="system-panel">
+  <div class="ph">
+    <button class="ibtn" data-a="dv_close" title="Back"><i class="fa-solid fa-arrow-left"></i></button>
+    <div class="hist-hcenter">
+      <div class="ph-ttl" style="line-height:1.1">System</div>
+      <div class="hist-meta" id="sy-sub">Live device telemetry</div>
+    </div>
+    <button class="ibtn" data-a="sy_ref" title="Refresh now"><i class="fa-solid fa-rotate-right"></i></button>
+  </div>
+  <div class="pc" id="sy-pc">
+    <div class="fv-sys-tiles">
+      <div class="fv-tile"><span class="fv-tile-k">Processor</span><span class="fv-tile-v" id="sy-cpu">n/a</span><canvas id="sy-ccpu"></canvas></div>
+      <div class="fv-tile"><span class="fv-tile-k">Memory</span><span class="fv-tile-v" id="sy-mem" style="font-size:1.08rem">n/a</span><canvas id="sy-cmem"></canvas></div>
+      <div class="fv-tile"><span class="fv-tile-k">Network (down / up)</span><span class="fv-tile-v" id="sy-net" style="font-size:1.02rem">n/a</span><canvas id="sy-cnet"></canvas></div>
+      <div class="fv-tile"><span class="fv-tile-k">Battery &amp; Uptime</span><span class="fv-tile-v" id="sy-bat" style="font-size:1.08rem">n/a</span><span class="s-isub" id="sy-up"></span></div>
+    </div>
+    <div class="fv-sys-cols">
+      <div class="fv-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div class="s-sec" style="margin:0">Storage Partitions</div>
+          <label class="rec" style="margin:0;font-size:.7rem"><input type="checkbox" id="sy-sysm">System mounts</label>
+        </div>
+        <div id="sy-parts" class="s-isub">Reading partitions…</div>
+      </div>
+      <div class="fv-card">
+        <div class="s-sec" style="margin:0">Device Info</div>
+        <dl class="fv-kv" id="sy-info"><dt>Status</dt><dd>Loading…</dd></dl>
+      </div>
+    </div>
+    <div class="fv-sys-cols">
+      <div class="fv-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div class="s-sec" style="margin:0">Live Activity</div>
+          <button class="btn btn-g" style="padding:4px 9px;font-size:.72rem" data-a="hist"><i class="fa-solid fa-clock-rotate-left"></i>&nbsp;History</button>
+        </div>
+        <div class="fv-feed" id="sy-feed"><span class="s-isub">No activity yet.</span></div>
+      </div>
+      <div class="fv-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div class="s-sec" style="margin:0">Diagnostics</div>
+          <button class="btn btn-a" style="padding:5px 11px;font-size:.74rem" data-a="sy_diag"><i class="fa-solid fa-stethoscope"></i>&nbsp;Run checks</button>
+        </div>
+        <div class="fv-diag" id="sy-diag"><span class="s-isub">Tap Run checks to inspect device health.</span></div>
+      </div>
+    </div>
+    <div class="fv-card">
+      <div class="s-sec" style="margin:0">Logs</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        <select class="inp" id="sy-lsrc" style="width:auto;margin:0;flex:0 0 auto">
+          <option value="panel">Panel activity</option>
+          <option value="system">Android log (logcat)</option>
+          <option value="kernel">Kernel (dmesg)</option>
+        </select>
+        <input class="sinp" id="sy-lq" placeholder="Filter lines…" style="min-width:120px">
+        <button class="btn btn-g" style="padding:6px 10px" data-a="sy_log"><i class="fa-solid fa-rotate-right"></i>&nbsp;Load</button>
+        <label class="rec" style="margin:0;font-size:.74rem"><input type="checkbox" id="sy-llive">Live</label>
+      </div>
+      <pre class="fv-log" id="sy-logv">Choose a source and tap Load.</pre>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="tp">
+  <div id="apk-sel-tb">
+    <button class="ibtn" data-a="apkselx" title="Cancel selection"><i class="fa-solid fa-xmark"></i></button>
+    <span id="apk-sel-cnt" data-a="apkselall" title="Toggle select all">0 selected</span>
+    <button class="hist-sel-btn" data-a="apkopts" title="Install options"><i class="fa-solid fa-sliders"></i></button>
+    <button class="hist-sel-btn" data-a="apkselinst" title="Install selected" style="background:var(--accent);color:var(--onacc);border-color:var(--accent)"><i class="fa-solid fa-download"></i> Install</button>
+    <button class="hist-sel-btn" data-a="apkseldl" title="Download selected"><i class="fa-solid fa-arrow-down"></i></button>
+    <button class="hist-sel-btn danger" data-a="apkseldel" title="Delete selected"><i class="fa-solid fa-trash"></i></button>
+  </div>
+  <div class="ph" id="tp-ph"><button class="ibtn" data-a="tback"><i class="fa-solid fa-arrow-left"></i></button><div class="ph-ttl" id="tpt"></div><button class="ibtn" id="apk-ref-btn" data-a="apkref" title="Refresh APKs" style="margin-left:auto;display:none"><i class="fa-solid fa-rotate-right"></i></button></div>
+  <div class="pc" id="tpc"></div>
+  <div class="bfoot" id="tpf"></div>
+</div>
+
+<div class="dd" id="cx"></div>
+
+<div class="mo" id="pmo"><div class="modal">
+  <div class="m-ttl"><i class="fa-solid fa-shield-halved" style="color:var(--accent)"></i>&nbsp; Permissions</div>
+  <div class="m-body" id="pn"></div>
+  <div class="pm" id="pmx"></div>
+  <div class="pre">
+    <button data-a="pre" data-v="600">600</button><button data-a="pre" data-v="644">644</button><button data-a="pre" data-v="755">755</button><button data-a="pre" data-v="777">777</button>
+  </div>
+  <div class="ro"><span id="ps"></span><input class="oct" id="po" inputmode="numeric" maxlength="3" aria-label="Octal mode"></div>
+  <div class="hint" id="ph"></div>
+  <div class="bfld"><div class="blab">Owner (optional)<span class="bp">user:group, blank = keep</span></div><input class="inp" id="pwo" placeholder="e.g. root:root or 0:0" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+  <label class="rec" id="prl"><input type="checkbox" id="prc">Apply to everything inside</label>
+  <label class="rec"><input type="checkbox" id="pkp">Keep the partition writable afterwards</label>
+  <div class="pg" id="pg"><i></i></div><div class="stg" id="pst"></div>
+  <div class="m-acts"><button class="btn btn-g" data-a="pclose">Cancel</button><button class="btn btn-a" id="pap" data-a="papply">Apply</button></div>
+</div></div>
+
+<div class="mo" id="bpm"><div class="modal">
+  <div class="m-ttl"><i class="fa-solid fa-shield-halved" style="color:var(--accent)"></i>&nbsp; Batch Permissions</div>
+  <div class="seg-row" id="bpsc"></div>
+  <div class="m-body" id="bpn" style="margin-top:8px"></div>
+  <div class="bpq">
+    <button data-a="bppre" data-f="644" data-d="755">644 / 755</button><button data-a="bppre" data-f="600" data-d="700">600 / 700</button><button data-a="bppre" data-f="777" data-d="777">777</button><button data-a="bppre" data-f="+x" data-d="">+x</button>
+  </div>
+  <div class="bfld"><div class="blab">Files mode<span class="bp">blank = keep</span></div><input class="inp" id="bpf" placeholder="644, 0755, +x, u+rw,go-w" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+  <div class="bfld"><div class="blab">Folders mode<span class="bp">blank = keep</span></div><input class="inp" id="bpd" placeholder="755, 0700, a+rx" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+  <div class="bfld"><div class="blab">Owner (optional)<span class="bp">user:group</span></div><input class="inp" id="bpo" placeholder="e.g. root:root" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+  <label class="rec" style="margin-top:10px"><input type="checkbox" id="bprc">Apply to everything inside selected folders</label>
+  <div class="pg" id="bpg"><i></i></div><div class="stg" id="bpst"></div>
+  <div class="m-acts"><button class="btn btn-g" data-a="bpclose">Cancel</button><button class="btn btn-a" id="bpap" data-a="bpapply">Apply</button></div>
+</div></div>
+
+<div class="mo" id="dlg"><div class="modal">
+  <div class="m-ttl" id="dt"></div><div class="m-body" id="db" style="margin-bottom:0"></div>
+  <div class="m-acts"><button class="btn btn-g" data-a="dclose">Cancel</button><button class="btn btn-a" id="dok"></button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<input type="file" id="fup" multiple hidden>
+
+<div class="panel" id="bp">
+  <div class="ph"><button class="ibtn" data-a="bclose"><i class="fa-solid fa-arrow-left"></i></button><div class="ph-ttl">Batch Rename</div></div>
+  <div class="pc" id="bpc">
+    <div class="s-sec">Targets</div>
+    <div class="bcard">
+      <div class="blab">Search scope<span class="bp" id="bpath"></span></div>
+      <div class="seg-row" id="bsc"><button class="seg-btn" id="bsel" data-a="bseg" data-k="scope" data-v="sel">Selected</button><button class="seg-btn" data-a="bseg" data-k="scope" data-v="folder">This folder</button><button class="seg-btn" data-a="bseg" data-k="scope" data-v="sub">Subfolders</button><button class="seg-btn" data-a="bseg" data-k="scope" data-v="all">Folder + sub</button></div>
+      <div class="blab" style="margin-top:12px">Target filter</div>
+      <div class="seg-row" id="bfl"><button class="seg-btn" data-a="bseg" data-k="filter" data-v="all">All</button><button class="seg-btn" data-a="bseg" data-k="filter" data-v="dirs">Folders</button><button class="seg-btn" data-a="bseg" data-k="filter" data-v="files">Files</button><button class="seg-btn" data-a="bseg" data-k="filter" data-v="ext">Extension</button></div>
+      <input class="inp" id="bext" placeholder="Extension, e.g. txt" style="display:none" autocapitalize="off" autocomplete="off">
+      <div class="bhint" id="btc"></div>
+    </div>
+    <div class="s-sec">Operation</div>
+    <div class="bcard"><select class="inp" id="bop"></select><div class="bhint" id="bhint"></div><div id="bpar"></div></div>
+    <div class="s-sec">Preview</div>
+    <div class="bcard" id="bpv"><div class="bnote">Loading…</div></div>
+  </div>
+  <div class="bfoot"><span class="bs" id="bsum"></span><button class="btn btn-g" data-a="bprev">Preview</button><button class="btn btn-a" id="bapply" data-a="bapply" disabled>Apply</button></div>
+</div>
+
+<div class="upc" id="upc"><div class="upt"><span class="upn" id="upn"></span><span class="upp" id="upp"></span></div><div class="upr"><i id="upb"></i></div></div>
+
+<div class="vw" id="vw">
+  <div class="vwh">
+    <button class="ibtn" data-a="vclose" title="Close"><i class="fa-solid fa-xmark"></i></button>
+    <div class="vwt" id="vwt"></div><span class="vdirty" id="vdirty"></span>
+    <button class="ibtn" id="vprev" data-a="vprev" style="display:none" title="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="ibtn" id="vnext" data-a="vnext" style="display:none" title="Next"><i class="fa-solid fa-chevron-right"></i></button>
+    <button class="ibtn" id="vopen" data-a="vopen" style="display:none" title="Open in a browser tab"><i class="fa-solid fa-up-right-from-square"></i></button>
+    <button class="ibtn" id="vtab" data-a="vtab" style="display:none" title="Open in new tab"><i class="fa-solid fa-up-right-from-square"></i></button>
+    <button class="ibtn" id="vmin" data-a="vmin" style="display:none" title="Minimize player"><i class="fa-solid fa-window-minimize"></i></button>
+    <button class="ibtn" id="vfull" data-a="vfull" style="display:none" title="Fullscreen"><i class="fa-solid fa-expand"></i></button>
+    <button class="ibtn" id="vweb" data-a="vweb" style="display:none" title="View as web page"><i class="fa-solid fa-globe"></i></button>
+    <button class="ibtn" id="vrel" data-a="vrel" style="display:none" title="Reload from disk"><i class="fa-solid fa-rotate-right"></i></button>
+    <button class="ibtn" data-a="vdl" title="Download"><i class="fa-solid fa-download"></i></button>
+    <button class="btn btn-a" id="vsave" data-a="vsave" style="display:none">Save</button>
+  </div>
+  <div class="vwb" id="vwb"></div>
+</div>
+
+<script src="/static/app.js"></script>
+<script src="/static/addons.js" defer></script>
+</body>
+</html>
